@@ -1,0 +1,10 @@
+const eventDate=new Date("2027-01-13T11:00:00+05:30").getTime();
+function tick(){const d=eventDate-Date.now();if(d<=0){document.getElementById("countdown").innerHTML="<p>Today is the special day. God bless!</p>";return}
+const vals=[Math.floor(d/86400000),Math.floor(d%86400000/3600000),Math.floor(d%3600000/60000),Math.floor(d%60000/1000)];
+["days","hours","minutes","seconds"].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"))}
+tick();setInterval(tick,1000);
+document.getElementById("shareButton").addEventListener("click",async()=>{const data={title:"Annmary & Ringo - Betrothal Invitation",text:"Please join Annmary and Ringo's betrothal on Wednesday, 13 January 2027 at 11:00 AM at Mary Immaculate Church, Vimalagiri, Malayattoor. Lunch follows at 12:30 PM at St. Thomas Church Parish Hall, Malayattoor.",url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.text+" "+data.url);alert("Invitation details and link copied.")}}catch(e){if(e.name!=="AbortError")alert("Please share this page link: "+location.href)}});
+// Original soft chime melody generated in-browser. Music starts only after a visitor taps the button.
+let ctx=null,timer=null,on=false,index=0;const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+function note(){if(!on||!ctx)return;const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=notes[index++%notes.length];g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035,t+.12);g.gain.exponentialRampToValueAtTime(.0001,t+1.15);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+1.2)}
+document.getElementById("musicToggle").addEventListener("click",async()=>{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")await ctx.resume();on=!on;const b=document.getElementById("musicToggle");if(on){note();timer=setInterval(note,900);b.textContent="♫ Pause music"}else{clearInterval(timer);b.textContent="♫ Play soft music"}});
